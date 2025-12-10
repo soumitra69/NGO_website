@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Coming Soon - Hope Foundation</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+        <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+        <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float-circle 20s infinite ease-in-out;
+        }
+
+        .circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            left: 70%;
+            animation-delay: 2s;
+        }
+
+        .circle:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            top: 30%;
+            left: 80%;
+            animation-delay: 4s;
+        }
+
+        .circle:nth-child(4) {
+            width: 250px;
+            height: 250px;
+            top: 70%;
+            left: 20%;
+            animation-delay: 6s;
+        }
+
+        @keyframes float-circle {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            25% {
+                transform: translateY(-50px) translateX(50px);
+            }
+            50% {
+                transform: translateY(-100px) translateX(0);
+            }
+            75% {
+                transform: translateY(-50px) translateX(-50px);
+            }
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-container {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+        }
+
+        /* Logo Animation */
+        .logo {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Title Styles */
+        .main-title {
+            font-size: 72px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: slideInDown 1s ease;
+        }
+
+        .subtitle {
+            font-size: 28px;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.95;
+            animation: slideInUp 1s ease;
+        }
+
+        .description {
+            font-size: 18px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 1.5s ease;
+        }
+
+        @keyframes slideInDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            animation: zoomIn 1s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px 35px;
+            min-width: 120px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .countdown-number {
+            font-size: 48px;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .countdown-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .progress {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: visible;
+        }
+
+        .progress-bar {
+            background: white;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            animation: progressAnimation 3s ease-out;
+        }
+
+        @keyframes progressAnimation {
+            from {
+                width: 0;
+            }
+        }
+
+        .progress-text {
+            margin-top: 15px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Email Form */
+        .notify-form {
+            max-width: 500px;
+            margin: 0 auto 40px;
+            animation: fadeIn 2s ease;
+        }
+
+        .input-group {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .form-control {
+            border: none;
+            padding: 18px 25px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .form-control:focus {
+            box-shadow: none;
+            background: white;
+        }
+
+        .btn-notify {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-notify:hover {
+            background: #5f3c85;
+            transform: scale(1.05);
+        }
+
+        /* Features Section */
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .feature-item {
+            text-align: center;
+            max-width: 200px;
+            animation: fadeIn 2.5s ease;
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .feature-text {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Social Links */
+        .social-links {
+            margin-top: 50px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 28px;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-5px) scale(1.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 48px;
+            }
+
+            .subtitle {
+                font-size: 22px;
+            }
+
+            .countdown-item {
+                min-width: 80px;
+                padding: 20px 25px;
+            }
+
+            .countdown-number {
+                font-size: 36px;
+            }
+
+            .logo {
+                font-size: 60px;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner-container {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            border-width: 4px;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+    </head>
+    <body>
+        <!-- Animated Background -->
+        <div class="animated-bg">
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+            <div class="circle"></div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <div class="container">
+                <div class="main-container">
+                    <!-- Logo -->
+                    <div class="logo">
+                        <i class="bi bi-heart-fill"></i>
+                    </div>
+
+                    <!-- Title -->
+                    <h1 class="main-title">Coming Soon</h1>
+                    <h2 class="subtitle">We're Building Something Amazing!</h2>
+                    <p class="description">
+                        Our new website is under construction. We're working
+                        hard to give you the best experience. Stay tuned for
+                        something extraordinary!
+                    </p>
+
+                    <!-- Countdown Timer -->
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days">00</span>
+                            <span class="countdown-label">Days</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours">00</span>
+                            <span class="countdown-label">Hours</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number"
+                                id="minutes">00</span>
+                            <span class="countdown-label">Minutes</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number"
+                                id="seconds">00</span>
+                            <span class="countdown-label">Seconds</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar"
+                                style="width: 75%" aria-valuenow="75"
+                                aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <p class="progress-text"><strong>75%</strong> Complete -
+                            Almost Ready!</p>
+                    </div>
+
+                    <!-- Email Notification Form -->
+                    <div class="notify-form">
+                        <h3 class="h5 mb-4">Get Notified When We Launch</h3>
+                        <form id="notifyForm">
+                            <div class="input-group">
+                                <input type="email" class="form-control"
+                                    placeholder="Enter your email address"
+                                    required id="emailInput">
+                                <button class="btn btn-notify" type="submit">
+                                    <i class="bi bi-bell-fill me-2"></i>Notify
+                                    Me
+                                </button>
+                            </div>
+                        </form>
+                        <div class="spinner-container" id="spinner">
+                            <div class="spinner-border text-light"
+                                role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                        <div class="success-message" id="successMessage">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            Thank you! We'll notify you when we launch.
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">🚀</div>
+                            <h4 class="feature-title">Fast & Modern</h4>
+                            <p class="feature-text">Lightning-fast performance
+                                with cutting-edge technology</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📱</div>
+                            <h4 class="feature-title">Responsive Design</h4>
+                            <p class="feature-text">Perfect experience on all
+                                devices</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎨</div>
+                            <h4 class="feature-title">Beautiful UI</h4>
+                            <p class="feature-text">Stunning interface that
+                                delights users</p>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i
+                                class="bi bi-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i
+                                class="bi bi-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i
+                                class="bi bi-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i
+                                class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+        // Countdown Timer
+        const launchDate = new Date('2025-01-15T00:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdown').innerHTML = '<h2>We Are Live!</h2>';
+            }
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Email Form Submission
+        const notifyForm = document.getElementById('notifyForm');
+        const emailInput = document.getElementById('emailInput');
+        const spinner = document.getElementById('spinner');
+        const successMessage = document.getElementById('successMessage');
+
+        notifyForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show spinner
+            spinner.style.display = 'block';
+            notifyForm.style.display = 'none';
+
+            // Simulate API call
+            setTimeout(() => {
+                spinner.style.display = 'none';
+                successMessage.style.display = 'block';
+                emailInput.value = '';
+
+                // Reset after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    notifyForm.style.display = 'block';
+                }, 5000);
+            }, 1500);
+        });
+
+        // Add some random particles for extra effect
+        function createParticles() {
+            const container = document.querySelector('.animated-bg');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 10 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = 'rgba(255, 255, 255, 0.3)';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `float-circle ${Math.random() * 10 + 10}s infinite ease-in-out`;
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+    </script>
+    </body>
+</html>
